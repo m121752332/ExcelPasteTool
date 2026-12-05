@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.7.4",
+    "date": "2026-12-05",
+    "notes": {
+      "TraditionalChinese": [
+        "新增工作列常駐：工作列右下角顯示程式圖示，按視窗的關閉 ✕ 只會收到背景，點圖示即可叫回",
+        "圖示右鍵選單：顯示應用程式、目前版本、檢查更新、重新啟動、關閉",
+        "設定 › 一般設置 新增「工作列常駐」開關（預設開啟）；關閉後按 ✕ 就完整結束程式並釋放記憶體，Alt+F4 一律直接結束"
+      ],
+      "SimplifiedChinese": [
+        "新增任务栏常驻：任务栏右下角显示程序图标，点窗口的关闭 ✕ 只会收到后台，单击图标即可叫回",
+        "图标右键菜单：显示应用程序、当前版本、检查更新、重新启动、关闭",
+        "设定 › 一般设置 新增「任务栏常驻」开关（默认开启）；关闭后点 ✕ 就完整退出程序并释放内存，Alt+F4 一律直接退出"
+      ],
+      "English": [
+        "New tray mode: the app shows an icon in the taskbar notification area, closing the window (✕) only hides it, and clicking the icon brings it back",
+        "Tray icon right-click menu: Show app, current version, Check for updates, Restart and Quit",
+        "Settings › General has a new Keep running in the tray switch (on by default); when off, closing the window fully exits the app and frees its memory, and Alt+F4 always exits"
+      ],
+      "Japanese": [
+        "タスクトレイ常駐を追加しました。タスクバー右下にアイコンを表示し、ウィンドウの ✕ で閉じても非表示になるだけで、アイコンをクリックすると再表示します",
+        "アイコンの右クリックメニュー：アプリを表示、現在のバージョン、更新を確認、再起動、終了",
+        "設定 › 一般設定に「タスクトレイに常駐」スイッチ（既定でオン）を追加しました。オフにすると ✕ でアプリを完全に終了してメモリを解放します。Alt+F4 は常に終了します"
+      ],
+      "Korean": [
+        "작업 표시줄 상주를 추가했습니다. 작업 표시줄 오른쪽 아래에 아이콘을 표시하고, 창의 ✕를 눌러도 숨겨지기만 하며 아이콘을 클릭하면 다시 표시됩니다",
+        "아이콘 오른쪽 클릭 메뉴: 앱 표시, 현재 버전, 업데이트 확인, 다시 시작, 종료",
+        "설정 › 일반 설정에 「작업 표시줄에 상주」 스위치(기본값 켜짐)를 추가했습니다. 끄면 ✕로 앱을 완전히 종료하고 메모리를 해제하며, Alt+F4는 항상 종료합니다"
+      ]
+    }
+  },
+  {
     "version": "1.7.3",
     "date": "2026-11-25",
     "notes": {
