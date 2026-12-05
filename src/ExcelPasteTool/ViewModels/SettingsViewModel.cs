@@ -36,6 +36,8 @@ public class SettingsViewModel : INotifyPropertyChanged
     public LocalizedText HelpViewerDescText { get; } = new("HelpViewerDesc", "按 F1 或點選「說明」時，要在 App 內顯示還是用預設瀏覽器開啟");
     public LocalizedText TitleBarTitleText { get; } = new("TitleBarTitle", "精簡標題列");
     public LocalizedText TitleBarDescText { get; } = new("TitleBarDesc", "隱藏系統標題列，改用精簡的標題列，只保留側邊欄開關與最小化、最大化、關閉按鈕");
+    public LocalizedText TrayResidentTitleText { get; } = new("TrayResidentTitle", "工作列常駐");
+    public LocalizedText TrayResidentDescText { get; } = new("TrayResidentDesc", "在工作列右下角顯示圖示，關閉視窗後程式繼續在背景常駐，可從圖示的右鍵選單檢查更新、重新啟動或關閉；關掉此選項時，關閉視窗就完整結束程式並釋放記憶體");
     public LocalizedText SqlPanelTitleText { get; } = new("SqlPanelSettingTitle", "顯示 SQL 條件區塊");
     public LocalizedText SqlPanelDescText { get; } = new("SqlPanelSettingDesc", "開啟 App 時，工具頁是否顯示「SQL 條件」區塊；隱藏後可按標題旁的眼睛按鈕再打開");
     public LocalizedText ToastPositionTitleText { get; } = new("ToastPositionTitle", "通知位置");
@@ -135,6 +137,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         _selectedToastPosition,
         string.Format(LanguageManager.GetText("ToastMaxVisibleSummary", "通知 {0} 則"), ToastMaxVisible),
         $"{TitleBarTitleText.Text} {(CompactTitleBar ? ToggleOnText.Text : ToggleOffText.Text)}",
+        $"{TrayResidentTitleText.Text} {(TrayResident ? ToggleOnText.Text : ToggleOffText.Text)}",
         $"{SqlPanelTitleText.Text} {(ShowSqlPanel ? ToggleOnText.Text : ToggleOffText.Text)}");
 
     public string PreferencesSummary => string.Join(" · ", _selectedTheme, _selectedFontFamily, FontSizeDisplay);
@@ -292,6 +295,22 @@ public class SettingsViewModel : INotifyPropertyChanged
             ConfigServices.Save();
             CompactTitleBarChanged?.Invoke(value);
             EnqueueToast?.Invoke(LanguageManager.GetText("TitleBarChangedToast", "標題列設定已儲存"));
+            OnPropertyChanged();
+            NotifySummaries();
+        }
+    }
+
+    /// <summary>工作列常駐（托盤圖示），變更後立即顯示 / 移除圖示並存檔。</summary>
+    public bool TrayResident
+    {
+        get => ConfigServices.Config.TrayResident;
+        set
+        {
+            if (ConfigServices.Config.TrayResident == value) return;
+            ConfigServices.Config.TrayResident = value;
+            ConfigServices.Save();
+            TrayIconService.Apply(value);
+            EnqueueToast?.Invoke(LanguageManager.GetText("TrayResidentChangedToast", "工作列常駐設定已儲存"));
             OnPropertyChanged();
             NotifySummaries();
         }

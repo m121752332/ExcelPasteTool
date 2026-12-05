@@ -86,6 +86,20 @@
                 </Border>
                 <Border Classes="setting-row">
                     <Grid ColumnDefinitions="40,*,Auto">
+                        <Path Classes="setting-icon" Data="{x:Static local:IconManager.TrayIcon}"/>
+                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{Binding TrayResidentTitleText.Text}" Classes="setting-title"/>
+                            <TextBlock Text="{Binding TrayResidentDescText.Text}" Classes="setting-desc"/>
+                        </StackPanel>
+                        <ToggleSwitch Name="TrayResidentToggle" AutomationProperties.AutomationId="TrayResidentToggle"
+                                      Grid.Column="2" VerticalAlignment="Center"
+                                      IsChecked="{Binding TrayResident, Mode=TwoWay}"
+                                      OnContent="{Binding ToggleOnText.Text}"
+                                      OffContent="{Binding ToggleOffText.Text}"/>
+                    </Grid>
+                </Border>
+                <Border Classes="setting-row">
+                    <Grid ColumnDefinitions="40,*,Auto">
                         <Path Classes="setting-icon" Data="{x:Static local:IconManager.EyeIcon}"/>
                         <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" Margin="0,0,16,0">
                             <TextBlock Text="{Binding SqlPanelTitleText.Text}" Classes="setting-title"/>

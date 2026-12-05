@@ -29,6 +29,9 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow = new MainWindow();
+            // 工作列常駐（托盤圖示）；端到端測試（--ui-test）不顯示，避免關閉視窗後程式留在背景
+            if (!UiTestMode.IsEnabled)
+                TrayIconService.Initialize();
         }
 
         base.OnFrameworkInitializationCompleted();

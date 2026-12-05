@@ -57,6 +57,8 @@
 
   <ItemGroup>
     <Content Include="Assets\Logos\tiptop.ico" />
+    <!-- 工作列常駐（托盤）圖示用 -->
+    <AvaloniaResource Include="Assets\Logos\tiptop.ico" />
   </ItemGroup>
 
   <ItemGroup>
