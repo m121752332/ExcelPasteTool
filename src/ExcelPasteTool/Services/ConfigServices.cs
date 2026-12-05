@@ -18,6 +18,8 @@ public class AppConfig
     public bool CompactTitleBar { get; set; }
     /// <summary>工具頁的「SQL 條件」區塊是否預設顯示（預設顯示；舊版設定檔沒有此欄位時也是顯示）。</summary>
     public bool ShowSqlPanel { get; set; } = true;
+    /// <summary>工作列常駐（預設開啟）：顯示托盤圖示，關閉主視窗時藏到托盤；關閉時，關掉視窗就完整結束程式並釋放記憶體。</summary>
+    public bool TrayResident { get; set; } = true;
     /// <summary>應用程式內通知出現的位置：BottomRight（預設）、TopRight、BottomLeft。</summary>
     public string ToastPosition { get; set; } = "BottomRight";
     /// <summary>同時最多顯示幾則通知（1 ~ 5，預設 3），超過時最舊的先關閉。</summary>

@@ -157,13 +157,8 @@ public partial class MainWindow
         return false;
     }
 
-    private void ForceClose()
-    {
-        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-            desktop.Shutdown();
-        else
-            Close();
-    }
+    /// <summary>Alt+F4：真的結束程式（工作列常駐開啟時也不會藏到托盤）。</summary>
+    private void ForceClose() => TrayIconService.ExitApplication();
 
     /// <summary>Alt+Shift+P：切到「工具」頁，把剪貼簿內容接在現有資料後面（等同按「追加貼上」）。</summary>
     private async void AppendPasteToDataTool()
