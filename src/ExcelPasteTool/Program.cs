@@ -10,6 +10,8 @@ class Program
     {
         // 端到端 UI 測試（FlaUI）帶 --ui-test 啟動；一般執行不受影響
         UiTestMode.EnableIfRequested(args);
+        // 單一實例：已經有一份在執行時，通知它顯示主視窗後直接結束（避免重複開啟產生多個托盤圖示）
+        if (!SingleInstanceService.EnsureSingleInstance(args)) return;
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 

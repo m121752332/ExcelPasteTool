@@ -125,7 +125,8 @@ tests/ExcelPasteTool.E2ETests/          FlaUI 端到端 smoke 測試（見文末
 │  └─ ClipboardHelper.cs                STA 執行緒讀寫系統剪貼簿
 └─ Tests/
    ├─ SmokeTests.cs                     啟動 → 資料貼上 → 檢查分隔資料 / SQL / 重複項 → 清除
-   └─ ScreenshotTests.cs                Alt+F5 → 截圖資料夾出現 PNG → 截圖頁 → 「複製」後剪貼簿有圖片
+   ├─ ScreenshotTests.cs                Alt+F5 → 截圖資料夾出現 PNG → 截圖頁 → 「複製」後剪貼簿有圖片
+   └─ SingleInstanceTests.cs            最小化 → 再開一次 → 第二份立刻結束、第一份視窗被叫回、只剩一份
 ```
 
 ## 撰寫新測試

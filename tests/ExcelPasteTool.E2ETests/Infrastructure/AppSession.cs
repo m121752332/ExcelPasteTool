@@ -387,9 +387,55 @@ public sealed class AppSession : IDisposable
         }
     }
 
+    private string SandboxExe => Path.Combine(SandboxDir, Path.GetFileName(E2EPaths.AppExe));
+
+    /// <summary>第一次啟動的程式 PID。</summary>
+    public int ProcessId => _process?.Id ?? throw new InvalidOperationException("程式還沒啟動");
+
+    /// <summary>
+    /// 再開一次同一個沙箱 exe（模擬使用者重複開啟），回傳那個程序；呼叫端負責等它結束並 Dispose。
+    /// 記錄寫到 app-second.log。
+    /// </summary>
+    public Process LaunchAnotherInstance()
+    {
+        var psi = new ProcessStartInfo(SandboxExe, "--ui-test")
+        {
+            WorkingDirectory = SandboxDir,
+            UseShellExecute = false,
+        };
+        psi.Environment["DATASPLITTER_UI_TEST_LOG"] = Path.Combine(OutputDir, "app-second.log");
+        var process = Process.Start(psi) ?? throw new InvalidOperationException($"無法啟動 {SandboxExe}");
+        Log($"   再次啟動，PID {process.Id}");
+        return process;
+    }
+
+    /// <summary>目前從沙箱資料夾執行中的 DataSplitter 程序數。</summary>
+    public int CountSandboxProcesses()
+    {
+        var count = 0;
+        foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(SandboxExe)))
+        {
+            try
+            {
+                var path = process.MainModule?.FileName;
+                if (path != null && path.StartsWith(SandboxDir, StringComparison.OrdinalIgnoreCase) && !process.HasExited)
+                    count++;
+            }
+            catch
+            {
+                // 讀不到路徑：不是我們的
+            }
+            finally
+            {
+                process.Dispose();
+            }
+        }
+        return count;
+    }
+
     private void Launch()
     {
-        var exe = Path.Combine(SandboxDir, Path.GetFileName(E2EPaths.AppExe));
+        var exe = SandboxExe;
         var psi = new ProcessStartInfo(exe, "--ui-test")
         {
             WorkingDirectory = SandboxDir,
