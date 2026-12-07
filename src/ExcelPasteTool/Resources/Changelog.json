@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.7.5",
+    "date": "2026-12-07",
+    "notes": {
+      "TraditionalChinese": [
+        "修正重複開啟程式時，工作列會出現多個托盤圖示：現在再開一次只會把已開啟的視窗叫回前景（包含藏在托盤或最小化），不會多開一份",
+        "托盤「重新啟動」與自動更新後的重新啟動，會等舊的程式結束再開啟，不受影響"
+      ],
+      "SimplifiedChinese": [
+        "修正重复打开程序时，任务栏会出现多个托盘图标：现在再打开一次只会把已打开的窗口叫回前台（包括藏在托盘或最小化），不会多开一份",
+        "托盘「重新启动」与自动更新后的重新启动，会等旧的程序退出后再打开，不受影响"
+      ],
+      "English": [
+        "Fixed multiple tray icons appearing when the app is opened more than once: opening it again now just brings the running window to the front (even if it is hidden in the tray or minimized) instead of starting another copy",
+        "Restart from the tray menu and the restart after an automatic update wait for the old copy to exit first, so they keep working as before"
+      ],
+      "Japanese": [
+        "アプリを複数回起動するとタスクトレイにアイコンが複数表示される問題を修正しました。もう一度起動すると、起動中のウィンドウ（トレイに隠れている、または最小化されている場合も含む）が前面に表示され、二重に起動しなくなります",
+        "トレイメニューの「再起動」と自動更新後の再起動は、古いアプリの終了を待ってから起動するため、これまでどおり動作します"
+      ],
+      "Korean": [
+        "앱을 여러 번 실행하면 작업 표시줄에 트레이 아이콘이 여러 개 나타나던 문제를 수정했습니다. 이제 다시 실행하면 이미 실행 중인 창(트레이에 숨겨져 있거나 최소화된 경우 포함)을 앞으로 가져오고, 하나 더 실행되지 않습니다",
+        "트레이 메뉴의 「다시 시작」과 자동 업데이트 후 다시 시작은 이전 앱이 종료될 때까지 기다린 뒤 실행되므로 그대로 동작합니다"
+      ]
+    }
+  },
+  {
     "version": "1.7.4",
     "date": "2026-12-05",
     "notes": {
