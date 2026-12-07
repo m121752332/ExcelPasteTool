@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
 
 namespace ExcelPasteTool;
 
@@ -32,6 +33,13 @@ public partial class App : Application
             // 工作列常駐（托盤圖示）；端到端測試（--ui-test）不顯示，避免關閉視窗後程式留在背景
             if (!UiTestMode.IsEnabled)
                 TrayIconService.Initialize();
+
+            // 單一實例：之後再開啟的程序會通知這一份，把主視窗（含藏在托盤、最小化）叫回前景
+            if (SingleInstanceService.Current is { } single)
+            {
+                single.StartListening(() => Dispatcher.UIThread.Post(TrayIconService.ShowMainWindow));
+                desktop.Exit += (_, _) => single.Dispose();
+            }
         }
 
         base.OnFrameworkInitializationCompleted();

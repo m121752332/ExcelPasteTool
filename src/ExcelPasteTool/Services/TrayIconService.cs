@@ -176,7 +176,7 @@ public static class TrayIconService
         }
     }
 
-    /// <summary>托盤「重新啟動」：啟動新的一份程式，再結束目前這一份。</summary>
+    /// <summary>托盤「重新啟動」：啟動新的一份程式（帶 --restart，會等這一份結束），再結束目前這一份。</summary>
     public static void Restart()
     {
         try
@@ -196,7 +196,11 @@ public static class TrayIconService
     {
         // macOS .app：用 open -n 開新的一份，才會帶出正確的 Dock 圖示與 Bundle 環境
         if (AppPaths.MacBundlePath is { } bundle)
-            return new ProcessStartInfo("open") { ArgumentList = { "-n", bundle }, UseShellExecute = false };
+            return new ProcessStartInfo("open")
+            {
+                ArgumentList = { "-n", bundle, "--args", SingleInstanceService.RestartArgument },
+                UseShellExecute = false,
+            };
 
         var exe = UpdateService.ExecutablePath;
         var psi = new ProcessStartInfo(exe)
@@ -207,6 +211,8 @@ public static class TrayIconService
         // 以 `dotnet DataSplitter.dll` 執行時，ProcessPath 是 dotnet，要把 dll 帶上
         if (string.Equals(Path.GetFileNameWithoutExtension(exe), "dotnet", StringComparison.OrdinalIgnoreCase))
             psi.ArgumentList.Add(typeof(TrayIconService).Assembly.Location);
+        // 告訴新的那一份：舊的正在結束，等它放開單一實例鎖，不要當成重複開啟
+        psi.ArgumentList.Add(SingleInstanceService.RestartArgument);
         return psi;
     }
 
