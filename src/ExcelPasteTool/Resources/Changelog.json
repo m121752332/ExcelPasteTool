@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.7.6",
+    "date": "2026-12-14",
+    "notes": {
+      "TraditionalChinese": [
+        "新增「紅白聖誕」主題：聖誕紅搭配略帶冰藍的白雪底色，畫面上有冰藍雪花輕輕飄落，只在 12 月出現在主題選單",
+        "macOS 的截圖快捷鍵改為 ⌘⇧S，Windows 維持 Alt+F5"
+      ],
+      "SimplifiedChinese": [
+        "新增「红白圣诞」主题：圣诞红搭配略带冰蓝的白雪底色，画面上有冰蓝雪花轻轻飘落，只在 12 月出现在主题菜单",
+        "macOS 的截图快捷键改为 ⌘⇧S，Windows 保持 Alt+F5"
+      ],
+      "English": [
+        "New \"Red & White Christmas\" theme: Christmas red on a snowy white background with a hint of ice blue, and ice-blue snowflakes gently falling; it appears in the theme menu only in December",
+        "The screenshot shortcut on macOS is now ⌘⇧S; Windows keeps Alt+F5"
+      ],
+      "Japanese": [
+        "新テーマ「紅白クリスマス」を追加しました。クリスマスレッドとほんのりアイスブルーの雪の白を組み合わせ、アイスブルーの雪がゆっくり舞い落ちます。テーマメニューには 12 月だけ表示されます",
+        "macOS のスクリーンショットのショートカットを ⌘⇧S に変更しました。Windows は Alt+F5 のままです"
+      ],
+      "Korean": [
+        "새 테마 「레드 & 화이트 크리스마스」를 추가했습니다. 크리스마스 레드와 살짝 아이스 블루가 도는 눈빛 흰색 배경에 아이스 블루 눈송이가 천천히 내립니다. 테마 메뉴에는 12월에만 표시됩니다",
+        "macOS의 스크린샷 단축키를 ⌘⇧S로 변경했습니다. Windows는 Alt+F5 그대로입니다"
+      ]
+    }
+  },
+  {
     "version": "1.7.5",
     "date": "2026-12-07",
     "notes": {
