@@ -22,12 +22,12 @@ public class SnowfallOverlayTests
             ThemeManager.CurrentTheme = AppTheme.Christmas;
             MainWindowHost.Pump();
             Assert.True(snow.IsVisible);
-            Assert.True(snow.IsAnimating);
+            Assert.True(snow.IsSnowing);
 
             ThemeManager.CurrentTheme = AppTheme.Tiffany;
             MainWindowHost.Pump();
             Assert.False(snow.IsVisible);
-            Assert.False(snow.IsAnimating);
+            Assert.False(snow.IsSnowing);
             Assert.Equal(0, snow.FlakeCount);
         }
         finally
@@ -42,6 +42,6 @@ public class SnowfallOverlayTests
         using var host = MainWindowHost.Open(AppTheme.Dark);
         var snow = host.Find<SnowfallOverlay>("SnowfallLayer");
         Assert.False(snow.IsVisible);
-        Assert.False(snow.IsAnimating);
+        Assert.False(snow.IsSnowing);
     }
 }

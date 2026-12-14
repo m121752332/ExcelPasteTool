@@ -46,7 +46,7 @@ public sealed class SnowfallOverlay : Canvas
     }
 
     /// <summary>目前是否正在跑動畫（測試用）。</summary>
-    public bool IsAnimating => _timer?.IsEnabled == true;
+    public bool IsSnowing => _timer?.IsEnabled == true;
 
     /// <summary>畫面上的雪花數（測試用）。</summary>
     public int FlakeCount => _flakes.Count;
