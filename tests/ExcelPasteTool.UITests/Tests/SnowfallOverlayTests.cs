@@ -3,7 +3,7 @@ using ExcelPasteTool.UITests.Infrastructure;
 namespace ExcelPasteTool.UITests.Tests;
 
 /// <summary>
-/// 「聖誕雪境」的雪花圖層：只在該主題顯示與播放，切走就停止；永遠不攔截滑鼠。
+/// 「紅白聖誕」的雪花圖層：只在該主題顯示與播放，切走就停止；永遠不攔截滑鼠。
 /// </summary>
 public class SnowfallOverlayTests
 {

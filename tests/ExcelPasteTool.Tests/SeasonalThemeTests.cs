@@ -2,7 +2,7 @@ using ExcelPasteTool;
 
 namespace ExcelPasteTool.Tests;
 
-/// <summary>「聖誕雪境」只在 12 月出現；過了季節，啟動時改用預設主題。</summary>
+/// <summary>「紅白聖誕」只在 12 月出現；過了季節，啟動時改用預設主題。</summary>
 public class SeasonalThemeTests
 {
     private static void WithDate(DateTime today, Action action)

@@ -107,7 +107,7 @@
 	</Grid>
 	</Grid>
 
-	<!-- 「聖誕雪境」主題的雪花飄落圖層：只在該主題顯示，不攔截滑鼠（見 Controls/SnowfallOverlay.cs） -->
+	<!-- 「紅白聖誕」主題的雪花飄落圖層：只在該主題顯示，不攔截滑鼠（見 Controls/SnowfallOverlay.cs） -->
 	<local:SnowfallOverlay Name="SnowfallLayer"/>
 
 	<!-- App 導覽圖層（第一次開啟自動播放） -->

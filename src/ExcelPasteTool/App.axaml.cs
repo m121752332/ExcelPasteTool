@@ -20,7 +20,7 @@ public partial class App : Application
             LanguageManager.CurrentLanguage = lang;
         // 套用預設主題
         if (Enum.TryParse<AppTheme>(ConfigServices.Config.Theme, out var theme))
-            ThemeManager.CurrentTheme = ThemeManager.ResolveStartupTheme(theme); // 聖誕雪境過了 12 月就先用預設主題
+            ThemeManager.CurrentTheme = ThemeManager.ResolveStartupTheme(theme); // 紅白聖誕過了 12 月就先用預設主題
 
         // 初始化主題配色與字型（在建立視窗前，避免第一個畫面閃爍）
         ThemeManager.ApplyTheme(ThemeManager.CurrentTheme);

@@ -8,7 +8,7 @@ using Avalonia.Threading;
 namespace ExcelPasteTool;
 
 /// <summary>
-/// 「聖誕雪境」主題的雪花飄落圖層：偶爾有幾片雪花慢慢飄下、左右輕輕擺動。
+/// 「紅白聖誕」主題的雪花飄落圖層：偶爾有幾片雪花慢慢飄下、左右輕輕擺動。
 /// - 只在 <see cref="AppTheme.Christmas"/> 啟用；切到其他主題就停掉計時器、移除雪花並隱藏。
 /// - 視窗最小化、縮到工作列（隱藏）或不是目前作用中的視窗（例如正在用 Excel）時暫停，雪花停在原地，不耗 CPU。
 /// - 不攔截任何滑鼠操作（IsHitTestVisible = false），只負責畫圖。

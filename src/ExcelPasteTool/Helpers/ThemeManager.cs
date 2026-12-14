@@ -17,7 +17,7 @@ public enum AppTheme
     Tiffany,
     /// <summary>彩虹幻境（實驗性、純屬好玩的漸層主題）。</summary>
     Rainbow,
-    /// <summary>聖誕雪境：聖誕紅＋白雪底色，搭配零星雪花飄落動畫（Controls/SnowfallOverlay.cs）。只在 12 月出現（見 ThemeManager.IsAvailable）。</summary>
+    /// <summary>紅白聖誕：聖誕紅＋白雪底色，搭配零星雪花飄落動畫（Controls/SnowfallOverlay.cs）。只在 12 月出現（見 ThemeManager.IsAvailable）。</summary>
     Christmas
 }
 
@@ -104,7 +104,7 @@ public static class ThemeManager
     /// <summary>測試用：季節限定主題不論月份都可選（UI 測試、E2E 測試設成 true，基準圖不受月份影響）。</summary>
     public static bool SeasonalThemesAlwaysAvailable { get; set; }
 
-    /// <summary>主題目前能不能選：「聖誕雪境」只在 12 月出現，其他主題隨時可選。</summary>
+    /// <summary>主題目前能不能選：「紅白聖誕」只在 12 月出現，其他主題隨時可選。</summary>
     public static bool IsAvailable(AppTheme theme) => theme switch
     {
         AppTheme.Christmas => SeasonalThemesAlwaysAvailable || Today().Month == 12,
@@ -122,7 +122,7 @@ public static class ThemeManager
         AppTheme.Light => LanguageManager.GetText("ThemeLight", "光線模式"),
         AppTheme.Tiffany => LanguageManager.GetText("ThemeTiffany", "蒂芬妮藍"),
         AppTheme.Rainbow => LanguageManager.GetText("ThemeRainbow", "彩虹幻境"),
-        AppTheme.Christmas => LanguageManager.GetText("ThemeChristmas", "聖誕雪境"),
+        AppTheme.Christmas => LanguageManager.GetText("ThemeChristmas", "紅白聖誕"),
         _ => LanguageManager.GetText("ThemeDark", "GitHub 暗黑")
     };
 

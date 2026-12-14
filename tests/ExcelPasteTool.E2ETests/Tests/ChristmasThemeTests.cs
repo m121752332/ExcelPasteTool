@@ -4,7 +4,7 @@ using ExcelPasteTool.E2ETests.Infrastructure;
 namespace ExcelPasteTool.E2ETests.Tests;
 
 /// <summary>
-/// 端到端：用「聖誕雪境」主題啟動真實 exe，確認雪花動畫不擋操作、不吃 CPU，切頁正常。
+/// 端到端：用「紅白聖誕」主題啟動真實 exe，確認雪花動畫不擋操作、不吃 CPU，切頁正常。
 /// 隔一秒半各拍一張截圖（screenshots/ 裡可以看到雪花位置不同），並量 5 秒的 CPU 使用量。
 /// </summary>
 [Trait("Category", "E2E")]
