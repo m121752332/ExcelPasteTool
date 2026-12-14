@@ -1,11 +1,11 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- 紅白聖誕配色：聖誕紅（#B3122E）當主色，白雪當底，點綴一點冬青綠與金色 -->
+  <!-- 紅白聖誕配色：聖誕紅（#B3122E）當主色，白雪當底，點綴冬青綠與冰藍雪花 -->
   <!-- 只放顏色 Token，版面樣式統一寫在 Assets/Styles/AppStyles.axaml；雪花飄落動畫見 Controls/SnowfallOverlay.cs -->
-  <!-- 視窗底色：上方純白、往下帶一點冰藍，像一片雪地 -->
+  <!-- 視窗底色：雪地，上方近白、往下帶冰藍，讓白色面板浮起來、冰藍雪花也看得到 -->
   <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0%,0%" EndPoint="0%,100%">
-    <GradientStop Offset="0" Color="#FFFFFF"/>
-    <GradientStop Offset="1" Color="#EAF0F6"/>
+    <GradientStop Offset="0" Color="#F4F7FB"/>
+    <GradientStop Offset="1" Color="#DCE6F1"/>
   </LinearGradientBrush>
   <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFF"/>
   <SolidColorBrush x:Key="PanelBorderBrush" Color="#EBCDD1"/>

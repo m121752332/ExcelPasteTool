@@ -206,8 +206,9 @@ public sealed class SnowfallOverlay : Canvas
     {
         var rng = _rng;
         bool crystal = rng.NextDouble() < 0.3;
-        double opacity = 0.35 + rng.NextDouble() * 0.35;
-        double radius = crystal ? 4 + rng.NextDouble() * 2.5 : 1.6 + rng.NextDouble() * 2.0;
+        // 冰藍雪花在白底上才看得到；約三成是大一號的六角雪片，其餘是小雪點
+        double opacity = 0.6 + rng.NextDouble() * 0.35;
+        double radius = crystal ? 6.8 + rng.NextDouble() * 4.2 : 2.1 + rng.NextDouble() * 2.6;
         var flake = new FlakeControl(radius, crystal, opacity, rng.NextDouble() * Math.PI)
         {
             XFraction = rng.NextDouble(),
@@ -225,9 +226,9 @@ public sealed class SnowfallOverlay : Canvas
     /// <summary>一片雪花：尺寸固定、只畫一次，移動靠 RenderTransform。</summary>
     private sealed class FlakeControl : Control
     {
-        // 白色填色 + 淡冰藍描邊，白色底與紅色側邊欄上都看得到
-        private static readonly Color FillColor = Colors.White;
-        private static readonly Color EdgeColor = Color.FromRgb(0x8F, 0xA9, 0xC4);
+        // 淡冰藍填色 + 藍灰描邊：白色面板、雪地底色與紅色側邊欄上都看得到
+        private static readonly Color FillColor = Color.FromRgb(0xC4, 0xD9, 0xEF);
+        private static readonly Color EdgeColor = Color.FromRgb(0x5E, 0x84, 0xAD);
 
         private readonly bool _crystal;
         private readonly double _angle;
@@ -249,9 +250,9 @@ public sealed class SnowfallOverlay : Canvas
             Radius = radius;
             _crystal = crystal;
             _angle = angle;
-            _fill = new ImmutableSolidColorBrush(FillColor, opacity);
-            _edge = new ImmutablePen(new ImmutableSolidColorBrush(EdgeColor, opacity * (crystal ? 0.95 : 0.8)),
-                crystal ? 1.1 : 0.8, lineCap: PenLineCap.Round);
+            _fill = new ImmutableSolidColorBrush(FillColor, Math.Min(1, opacity * 1.25));
+            _edge = new ImmutablePen(new ImmutableSolidColorBrush(EdgeColor, Math.Min(1, opacity * (crystal ? 1.1 : 0.95))),
+                crystal ? 1.4 : 0.8, lineCap: PenLineCap.Round);
             Width = Height = radius * 2 + 2;
             IsHitTestVisible = false;
             Focusable = false;
@@ -264,7 +265,7 @@ public sealed class SnowfallOverlay : Canvas
             var center = new Point(Radius + 1, Radius + 1);
             if (_crystal)
             {
-                // 六角雪花：三條過中心的線（6 支臂）+ 白色小圓心
+                // 六角雪花：三條過中心的線（6 支臂）+ 冰藍小圓心
                 for (int k = 0; k < 3; k++)
                 {
                     double a = _angle + k * Math.PI / 3;
