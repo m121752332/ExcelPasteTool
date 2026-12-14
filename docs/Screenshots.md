@@ -1,6 +1,6 @@
 # 截圖（Alt+F5）與截圖管理頁
 
-在 App 任何畫面按 `Alt+F5`（macOS 是 `⌥F5`，MacBook 鍵盤要再按住 `fn`），會拍下目前的 App 畫面存成 PNG，並用通知卡片顯示檔名。側邊欄的「截圖」頁可以瀏覽、預覽、複製、刪除拍好的截圖。
+在 App 任何畫面按 `Alt+F5`（macOS 是 `⌘⇧S`），會拍下目前的 App 畫面存成 PNG，並用通知卡片顯示檔名。側邊欄的「截圖」頁可以瀏覽、預覽、複製、刪除拍好的截圖。
 
 ## 怎麼拍
 
@@ -46,7 +46,7 @@ bitmap.Save(path, PngBitmapEncoderOptions.Default);
 | --- | --- |
 | `Services/ScreenshotService.cs` | 資料夾、月份資料夾、檔名、拍攝、依月份列出（`ListMonths`）、刪除單張與整月（`DeleteMonth`）、複製到剪貼簿、在資料夾中顯示 |
 | `Views/MainWindow.Screenshot.cs` | `TakeScreenshot()`：拍攝並顯示通知 |
-| `Views/MainWindow.TitleBar.cs` | `Alt+F5` 快捷鍵（Avalonia 把 macOS 的 Option 鍵也當成 `KeyModifiers.Alt`） |
+| `Views/MainWindow.TitleBar.cs` | 截圖快捷鍵，判斷寫在 `ScreenshotService.IsShortcut`（Alt+F5；macOS 另有 ⌘⇧S） |
 | `Views/ScreenshotsView.axaml(.cs)`、`ViewModels/ScreenshotsViewModel.cs` | 截圖管理頁 |
 | `Views/SettingsView.axaml(.cs)`、`ViewModels/SettingsViewModel.cs` | 設定 › 一般設置 › 截圖資料夾 |
 | `Assets/Styles/AppStyles.axaml` | `ListBox.screenshot-list`、`Border.screenshot-thumb`、`Border.screenshot-preview` |
@@ -63,6 +63,7 @@ UI 測試把截圖存到暫存資料夾（`MainWindowHost.ScreenshotTestFolder`�
 
 ## macOS 快捷鍵
 
-- 用 `⌥F5`（Option + F5）。Avalonia 在 macOS 把 Option 鍵回報為 `KeyModifiers.Alt`，所以同一段程式碼即可；側邊欄提示與說明文字會自動把 `Alt+F5` 顯示成 `⌥F5`。
-- MacBook 鍵盤的 F5 預設是媒體鍵，要按 `fn + ⌥ + F5`（或在系統設定把 F1～F12 設為標準功能鍵）。
+- 主要快捷鍵是 `⌘⇧S`（Command + Shift + S，`KeyModifiers.Meta | Shift`）。Mac 的 F5 預設是媒體鍵，`⌥F5` 常被系統攔下，所以改用這組；側邊欄提示、截圖頁與設定頁的說明都顯示 `⌘⇧S`（`ScreenshotService.ShortcutText`）。
+- `⌥F5` 仍保留（Avalonia 在 macOS 把 Option 鍵回報為 `KeyModifiers.Alt`），在把 F1～F12 設為標準功能鍵的 Mac 上也能用。
+- Windows / Linux 不接受 `Ctrl+Shift+S`，只用 `Alt+F5`。
 - 沒有改用 `⌘⇧3` / `⌘⇧4` / `⌘⇧5`：這幾組是 macOS 系統截圖的快捷鍵，會被系統攔走。

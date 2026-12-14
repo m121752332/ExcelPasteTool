@@ -15,6 +15,35 @@ public class ScreenshotServiceTests : IDisposable
         try { Directory.Delete(_dir, recursive: true); } catch { }
     }
 
+    [Theory]
+    [InlineData(false, "Alt+F5")]
+    [InlineData(true, "⌘⇧S")]
+    public void ShortcutText_DependsOnPlatform(bool isMac, string expected)
+    {
+        Assert.Equal(expected, ScreenshotService.GetShortcutText(isMac));
+    }
+
+    [Theory]
+    // Alt+F5 兩個平台都能用（macOS 的 Option 鍵在 Avalonia 回報為 Alt）
+    [InlineData(Avalonia.Input.Key.F5, Avalonia.Input.KeyModifiers.Alt, false, true)]
+    [InlineData(Avalonia.Input.Key.F5, Avalonia.Input.KeyModifiers.Alt, true, true)]
+    // ⌘⇧S 只有 macOS
+    [InlineData(Avalonia.Input.Key.S, Avalonia.Input.KeyModifiers.Meta | Avalonia.Input.KeyModifiers.Shift, true, true)]
+    [InlineData(Avalonia.Input.Key.S, Avalonia.Input.KeyModifiers.Meta | Avalonia.Input.KeyModifiers.Shift, false, false)]
+    // Windows 不新增 Ctrl+Shift+S；macOS 的 ⌘S、⌃⇧S 也不算
+    [InlineData(Avalonia.Input.Key.S, Avalonia.Input.KeyModifiers.Control | Avalonia.Input.KeyModifiers.Shift, false, false)]
+    [InlineData(Avalonia.Input.Key.S, Avalonia.Input.KeyModifiers.Control | Avalonia.Input.KeyModifiers.Shift, true, false)]
+    [InlineData(Avalonia.Input.Key.S, Avalonia.Input.KeyModifiers.Meta, true, false)]
+    // 其他既有快捷鍵不會被當成截圖
+    [InlineData(Avalonia.Input.Key.F5, Avalonia.Input.KeyModifiers.None, false, false)]
+    [InlineData(Avalonia.Input.Key.F4, Avalonia.Input.KeyModifiers.Alt, false, false)]
+    [InlineData(Avalonia.Input.Key.P, Avalonia.Input.KeyModifiers.Alt | Avalonia.Input.KeyModifiers.Shift, true, false)]
+    [InlineData(Avalonia.Input.Key.OemComma, Avalonia.Input.KeyModifiers.Meta, true, false)]
+    public void IsShortcut_AltF5Everywhere_CmdShiftSOnMacOnly(Avalonia.Input.Key key, Avalonia.Input.KeyModifiers mods, bool isMac, bool expected)
+    {
+        Assert.Equal(expected, ScreenshotService.IsShortcut(key, mods, isMac));
+    }
+
     [Fact]
     public void BuildFileName_UsesPrefixAndTimestamp()
     {

@@ -148,7 +148,7 @@ dotnet run --project src/ExcelPasteTool
 | `CompactTitleBar` | `true`、`false` | `false` | 是否使用精簡標題列（隱藏系統標題列，只留側邊欄開關與最小化 / 最大化 / 關閉），可在「設定」頁切換，實作在 `Views/MainWindow.TitleBar.cs` |
 | `ScreenshotFolder` | 空字串，或資料夾完整路徑 | `""` | `Alt+F5` 截圖存放的資料夾；空字串代表「圖片」資料夾底下的 `DataSplitter`；截圖再依年月存到子資料夾（例如 `202611`）。可在 設定 › 一般設置 › 截圖資料夾 變更，詳見 [截圖說明](Screenshots.md) |
 
-快捷鍵（`Views/MainWindow.TitleBar.cs`，只在對應按鈕的 ToolTip 中提示，說明頁 `#shortcut-map` 有圖文對照）：`Alt+F4` 強制關閉、`Alt+Q` 開關側邊欄、`Alt+P` 把剪貼簿貼到「工具」頁右側資料表、`Alt+F5`（macOS `⌥F5`）拍下目前的 App 畫面（見 [截圖說明](Screenshots.md)）。
+快捷鍵（`Views/MainWindow.TitleBar.cs`，只在對應按鈕的 ToolTip 中提示，說明頁 `#shortcut-map` 有圖文對照）：`Alt+F4` 強制關閉、`Alt+Q` 開關側邊欄、`Alt+P` 把剪貼簿貼到「工具」頁右側資料表、`Alt+F5`（macOS `⌘⇧S`）拍下目前的 App 畫面（見 [截圖說明](Screenshots.md)）。
 
 前四項都可以在 App 的「設定」頁變更，變更後會自動存檔。導覽可隨時在「工具」頁按右上角的「導覽」按鈕重看（其他頁面不顯示此按鈕）；Toast 通知統一放在主視窗最上層（`MainWindow.axaml` 的 `ToastPanel`）（實作在 `Controls/TourOverlay.cs` 與 `Views/MainWindow.Tour.cs`，步驟文字在 `Helpers/LanguageManager.cs` 的 `Tour*` 鍵）。
 

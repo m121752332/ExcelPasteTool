@@ -133,7 +133,7 @@ public class ScreenshotTests
     {
         using var host = MainWindowHost.Open();
         var item = host.Window.SidebarItems.Single(i => i.Page == SidebarPage.Screenshots);
-        Assert.Contains(OperatingSystem.IsMacOS() ? "⌥F5" : "Alt+F5", item.ToolTipText);
+        Assert.Contains(ScreenshotService.ShortcutText, item.ToolTipText);
     }
 
     [AvaloniaFact]

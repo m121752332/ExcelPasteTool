@@ -4,7 +4,7 @@ using ExcelPasteTool.Helpers;
 namespace ExcelPasteTool;
 
 /// <summary>
-/// MainWindow 的截圖：Alt+F5（macOS ⌥F5）或截圖管理頁的「拍攝截圖」按鈕。
+/// MainWindow 的截圖：Alt+F5（macOS 是 ⌘⇧S，⌥F5 也可以）或截圖管理頁的「拍攝截圖」按鈕。
 /// 拍下整個 App 視窗的內容（不含系統標題列），存到截圖資料夾，完成後用通知卡片提示檔名。
 /// 畫面上正在顯示的通知卡片不會被拍進去。
 /// </summary>
