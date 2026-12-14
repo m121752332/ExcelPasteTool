@@ -116,33 +116,58 @@ public sealed class SingleInstanceService : IDisposable
 
     private async Task ListenLoopAsync(Action onActivate, CancellationToken ct)
     {
-        while (!ct.IsCancellationRequested)
+        // 下一個連線用的管道一定要在處理（並釋放）目前這個連線「之前」就建好：
+        // Linux / macOS 的具名管道是 Unix domain socket，同一個程序的所有伺服器端共用一個監聽 socket，
+        // 最後一個伺服器端釋放時監聽 socket 會被關掉。用戶端在我們處理上一則通知期間連進來時，
+        // 連線只是排在監聽 socket 的佇列裡（用戶端已寫完、回報成功），若此時監聽 socket 被關掉，那則通知就會遺失。
+        // Windows 上預先建好下一個執行個體也能讓連續的喚醒不必等待重新建立管道。
+        NamedPipeServerStream? next = null;
+        try
         {
-            try
+            while (!ct.IsCancellationRequested)
             {
-                await using var server = new NamedPipeServerStream(PipeName, PipeDirection.In, 1,
-                    PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
-                await server.WaitForConnectionAsync(ct).ConfigureAwait(false);
-                using var reader = new StreamReader(server, Encoding.UTF8);
-                var message = await reader.ReadLineAsync(ct).ConfigureAwait(false);
-                if (message == ActivateMessage)
+                NamedPipeServerStream? server = null;
+                try
                 {
-                    try { onActivate(); }
-                    catch (Exception ex) { Trace.WriteLine($"[SingleInstance] 顯示主視窗失敗：{ex}"); }
+                    server = next ?? CreateServer();
+                    next = null;
+                    await server.WaitForConnectionAsync(ct).ConfigureAwait(false);
+                    next = CreateServer();
+
+                    using var reader = new StreamReader(server, Encoding.UTF8);
+                    var message = await reader.ReadLineAsync(ct).ConfigureAwait(false);
+                    if (message == ActivateMessage)
+                    {
+                        try { onActivate(); }
+                        catch (Exception ex) { Trace.WriteLine($"[SingleInstance] 顯示主視窗失敗：{ex}"); }
+                    }
+                }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    Trace.WriteLine($"[SingleInstance] 接收通知失敗：{ex.Message}");
+                    try { await Task.Delay(200, ct).ConfigureAwait(false); }
+                    catch (OperationCanceledException) { break; }
+                }
+                finally
+                {
+                    if (server != null) await server.DisposeAsync().ConfigureAwait(false);
                 }
             }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested)
-            {
-                break;
-            }
-            catch (Exception ex)
-            {
-                Trace.WriteLine($"[SingleInstance] 接收通知失敗：{ex.Message}");
-                try { await Task.Delay(200, ct).ConfigureAwait(false); }
-                catch (OperationCanceledException) { break; }
-            }
+        }
+        finally
+        {
+            if (next != null) await next.DisposeAsync().ConfigureAwait(false);
         }
     }
+
+    // 同時最多兩個伺服器端：正在處理的連線 + 預先建好、等下一個連線的那一個
+    private NamedPipeServerStream CreateServer() =>
+        new(PipeName, PipeDirection.In, 2, PipeTransmissionMode.Byte,
+            PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
 
     /// <summary>通知已在執行的那一份顯示主視窗。</summary>
     internal bool SignalExisting()
