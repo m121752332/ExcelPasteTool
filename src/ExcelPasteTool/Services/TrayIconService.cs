@@ -210,7 +210,8 @@ public static class TrayIconService
         };
         // 以 `dotnet DataSplitter.dll` 執行時，ProcessPath 是 dotnet，要把 dll 帶上
         if (string.Equals(Path.GetFileNameWithoutExtension(exe), "dotnet", StringComparison.OrdinalIgnoreCase))
-            psi.ArgumentList.Add(typeof(TrayIconService).Assembly.Location);
+            // 不用 Assembly.Location：單檔發佈時它永遠是空字串（IL3000），改由程式資料夾組出 dll 路徑
+            psi.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, typeof(TrayIconService).Assembly.GetName().Name + ".dll"));
         // 告訴新的那一份：舊的正在結束，等它放開單一實例鎖，不要當成重複開啟
         psi.ArgumentList.Add(SingleInstanceService.RestartArgument);
         return psi;
