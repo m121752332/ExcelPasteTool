@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
 
@@ -27,7 +28,7 @@ public sealed record ScreenshotMonth(string? Key, string FolderPath, IReadOnlyLi
 }
 
 /// <summary>
-/// App 內截圖（Alt+F5，macOS 是 ⌥F5）：
+/// App 內截圖（Windows / Linux 按 Alt+F5，macOS 按 ⌘⇧S；Alt+F5 在 macOS 也保留，即 ⌥F5）：
 /// 用 Avalonia 的 RenderTargetBitmap 把主視窗的內容重新繪製到一張點陣圖，再存成 PNG。
 /// 只拍 App 本身（不含系統標題列、其他視窗與桌面），跨平台都能用，也不需要螢幕錄製權限。
 ///
@@ -74,8 +75,22 @@ public static class ScreenshotService
     /// <summary>畫面上顯示的資料夾路徑。</summary>
     public static string FolderDisplay => FolderDisplayOverride ?? Folder;
 
-    /// <summary>快捷鍵的顯示文字：Windows / Linux 是 Alt+F5，macOS 是 ⌥F5（Option + F5；MacBook 鍵盤要再按住 fn）。</summary>
-    public static string ShortcutText => OperatingSystem.IsMacOS() ? "⌥F5" : "Alt+F5";
+    /// <summary>
+    /// 快捷鍵的顯示文字：Windows / Linux 是 Alt+F5，macOS 是 ⌘⇧S（Command + Shift + S）。
+    /// macOS 的 F5 預設是媒體鍵（⌥F5 常被系統攔下），所以 Mac 以 ⌘⇧S 為主。
+    /// </summary>
+    public static string ShortcutText => GetShortcutText(OperatingSystem.IsMacOS());
+
+    /// <summary>指定平台的快捷鍵顯示文字（測試用，可指定是否為 macOS）。</summary>
+    public static string GetShortcutText(bool isMac) => isMac ? "⌘⇧S" : "Alt+F5";
+
+    /// <summary>按鍵是否為截圖快捷鍵：所有平台都接受 Alt+F5（macOS 是 ⌥F5）；macOS 另外接受 ⌘⇧S。</summary>
+    public static bool IsShortcut(Key key, KeyModifiers modifiers) => IsShortcut(key, modifiers, OperatingSystem.IsMacOS());
+
+    /// <summary>指定平台判斷截圖快捷鍵（測試用）。Windows 不接受 Ctrl+Shift+S，避免和其他程式慣用的「另存新檔」混淆。</summary>
+    public static bool IsShortcut(Key key, KeyModifiers modifiers, bool isMac) =>
+        (key == Key.F5 && modifiers == KeyModifiers.Alt)
+        || (isMac && key == Key.S && modifiers == (KeyModifiers.Meta | KeyModifiers.Shift));
 
     /// <summary>依時間產生檔名，例如 DataSplitter_20261125_113005.png。</summary>
     public static string BuildFileName(DateTime time) =>
