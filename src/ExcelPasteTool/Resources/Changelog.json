@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.7.7",
+    "date": "2026-12-14",
+    "notes": {
+      "TraditionalChinese": [
+        "修正 Linux / macOS 上連續快速重複開啟程式時，部分喚醒通知會遺失、已開啟的視窗沒有被叫回前景的問題",
+        "內部維護：修正編譯警告，單元測試全面改用 xUnit v3"
+      ],
+      "SimplifiedChinese": [
+        "修正 Linux / macOS 上连续快速重复打开程序时，部分唤醒通知会丢失、已打开的窗口没有被叫回前台的问题",
+        "内部维护：修正编译警告，单元测试全面改用 xUnit v3"
+      ],
+      "English": [
+        "Fixed an issue on Linux / macOS where opening the app several times in quick succession could lose some wake-up signals, so the running window was not brought back to the front",
+        "Maintenance: fixed a compiler warning and moved all unit tests to xUnit v3"
+      ],
+      "Japanese": [
+        "Linux / macOS でアプリを短時間に何度も起動すると一部の呼び出し通知が失われ、起動中のウィンドウが前面に戻らない問題を修正しました",
+        "内部メンテナンス：コンパイラ警告を修正し、単体テストをすべて xUnit v3 に移行しました"
+      ],
+      "Korean": [
+        "Linux / macOS에서 앱을 짧은 시간에 여러 번 실행하면 일부 호출 신호가 사라져 실행 중인 창이 앞으로 나오지 않던 문제를 수정했습니다",
+        "내부 유지보수: 컴파일러 경고를 수정하고 단위 테스트를 모두 xUnit v3로 옮겼습니다"
+      ]
+    }
+  },
+  {
     "version": "1.7.6",
     "date": "2026-12-14",
     "notes": {
