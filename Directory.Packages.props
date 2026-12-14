@@ -20,11 +20,14 @@
     <!-- 說明頁用的原生 WebView（官方、MIT；Windows：WebView2、macOS：WKWebView、Linux：WebKitGTK） -->
     <PackageVersion Include="Avalonia.Controls.WebView" Version="12.1.2" />
 
-    <!-- 單元測試（tests/ExcelPasteTool.Tests） -->
+    <!-- 三個測試專案共用 -->
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
-    <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
-    <!-- UI 測試（tests/ExcelPasteTool.UITests）：Avalonia.Headless.XUnit 12 建立在 xUnit v3 上 -->
+    <!--
+      單元測試（tests/ExcelPasteTool.Tests）、UI 測試（tests/ExcelPasteTool.UITests）、
+      端到端測試（tests/ExcelPasteTool.E2ETests）都用 xUnit v3。
+      Avalonia.Headless.XUnit 12 建立在 xUnit v3 3.x 上，升級時先確認它相依的版本，別直接跳 4.x。
+    -->
     <PackageVersion Include="xunit.v3" Version="3.2.2" />
     <!-- 端到端測試（tests/ExcelPasteTool.E2ETests）：用 FlaUI（UIA3）操作真實執行檔，只在 Windows 本機跑 -->
     <PackageVersion Include="FlaUI.Core" Version="5.0.0" />

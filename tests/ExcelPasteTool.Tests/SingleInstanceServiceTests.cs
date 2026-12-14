@@ -1,3 +1,6 @@
+// Mutex 有執行緒歸屬，測試刻意在同一條執行緒上同步等待（不改成 async/await），所以關掉 xUnit v3 這兩個分析器警告
+#pragma warning disable xUnit1031, xUnit1051
+
 namespace ExcelPasteTool.Tests;
 
 /// <summary>單一實例（具名 Mutex + 具名管道）：重複開啟時第二份要拿不到鎖、能喚醒第一份；重新啟動時要等舊的放開。</summary>
