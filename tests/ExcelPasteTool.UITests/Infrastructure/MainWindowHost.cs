@@ -61,6 +61,9 @@ public sealed class MainWindowHost : IDisposable
         try { if (Directory.Exists(ScreenshotTestFolder)) Directory.Delete(ScreenshotTestFolder, recursive: true); } catch { }
         SidebarPageToContentConverter.ResetCache();
 
+        // 季節限定主題（聖誕雪境只在 12 月）一律可選，基準圖不受執行月份影響
+        ThemeManager.SeasonalThemesAlwaysAvailable = true;
+        ThemeManager.Today = () => DateTime.Today;
         LanguageManager.CurrentLanguage = language;
         ThemeManager.CurrentTheme = theme;
         ThemeManager.ApplyTheme(theme);

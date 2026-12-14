@@ -17,6 +17,7 @@ public static class UiTestMode
 {
     public const string Argument = "--ui-test";
     public const string LogEnvironmentVariable = "DATASPLITTER_UI_TEST_LOG";
+    public const string SeasonalThemesEnvironmentVariable = "DATASPLITTER_UI_TEST_SEASONAL_THEMES";
 
     public static bool IsEnabled { get; private set; }
 
@@ -28,6 +29,9 @@ public static class UiTestMode
         if (!args.Contains(Argument)) return;
         IsEnabled = true;
         MainWindow.SkipStartupChecks = true;
+        // 季節限定主題（聖誕雪境）不論月份都可選，E2E 測試不受執行日期影響
+        if (Environment.GetEnvironmentVariable(SeasonalThemesEnvironmentVariable) == "1")
+            ThemeManager.SeasonalThemesAlwaysAvailable = true;
 
         var logPath = Environment.GetEnvironmentVariable(LogEnvironmentVariable);
         if (string.IsNullOrWhiteSpace(logPath)) return;

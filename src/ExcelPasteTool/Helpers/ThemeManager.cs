@@ -17,7 +17,7 @@ public enum AppTheme
     Tiffany,
     /// <summary>彩虹幻境（實驗性、純屬好玩的漸層主題）。</summary>
     Rainbow,
-    /// <summary>聖誕雪境：聖誕紅＋白雪底色，搭配零星雪花飄落動畫（Controls/SnowfallOverlay.cs）。</summary>
+    /// <summary>聖誕雪境：聖誕紅＋白雪底色，搭配零星雪花飄落動畫（Controls/SnowfallOverlay.cs）。只在 12 月出現（見 ThemeManager.IsAvailable）。</summary>
     Christmas
 }
 
@@ -93,10 +93,29 @@ public static class ThemeManager
 
     public static void NextTheme()
     {
-        var values = Enum.GetValues<AppTheme>();
+        var values = Enum.GetValues<AppTheme>().Where(t => IsAvailable(t) || t == CurrentTheme).ToArray();
         var nextIndex = (Array.IndexOf(values, CurrentTheme) + 1) % values.Length;
         CurrentTheme = values[nextIndex];
     }
+
+    /// <summary>今天的日期（季節限定主題用）；測試可以換掉。</summary>
+    public static Func<DateTime> Today { get; set; } = () => DateTime.Today;
+
+    /// <summary>測試用：季節限定主題不論月份都可選（UI 測試、E2E 測試設成 true，基準圖不受月份影響）。</summary>
+    public static bool SeasonalThemesAlwaysAvailable { get; set; }
+
+    /// <summary>主題目前能不能選：「聖誕雪境」只在 12 月出現，其他主題隨時可選。</summary>
+    public static bool IsAvailable(AppTheme theme) => theme switch
+    {
+        AppTheme.Christmas => SeasonalThemesAlwaysAvailable || Today().Month == 12,
+        _ => true
+    };
+
+    /// <summary>
+    /// 啟動時套用設定檔的主題：季節限定主題過了季節就先用預設主題（GitHub 暗黑）顯示。
+    /// 設定檔裡的值不改，明年 12 月會自動恢復；使用者自己換主題時才會寫回設定檔。
+    /// </summary>
+    public static AppTheme ResolveStartupTheme(AppTheme saved) => IsAvailable(saved) ? saved : AppTheme.Dark;
 
     public static string GetThemeName(AppTheme theme) => theme switch
     {
@@ -107,10 +126,11 @@ public static class ThemeManager
         _ => LanguageManager.GetText("ThemeDark", "GitHub 暗黑")
     };
 
-    /// <summary>下拉選單顯示順序。</summary>
+    /// <summary>下拉選單顯示順序。季節限定主題只在當季列出（目前正在用的主題一定列出，避免跨月時選單對不上）。</summary>
     public static List<(AppTheme Theme, string Name)> GetAllThemes()
     {
         return new[] { AppTheme.Dark, AppTheme.Light, AppTheme.Tiffany, AppTheme.Rainbow, AppTheme.Christmas }
+            .Where(t => IsAvailable(t) || t == CurrentTheme)
             .Select(t => (t, GetThemeName(t)))
             .ToList();
     }

@@ -442,6 +442,8 @@ public sealed class AppSession : IDisposable
             UseShellExecute = false,
         };
         psi.Environment["DATASPLITTER_UI_TEST_LOG"] = AppLogPath;
+        // 季節限定主題（聖誕雪境只在 12 月）不論執行日期都可用
+        psi.Environment["DATASPLITTER_UI_TEST_SEASONAL_THEMES"] = "1";
 
         _automation = new UIA3Automation();
         // 自己啟動再交給 FlaUI：這樣結束時讀得到 ExitCode
