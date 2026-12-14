@@ -16,7 +16,9 @@ public enum AppTheme
     Dark,
     Tiffany,
     /// <summary>彩虹幻境（實驗性、純屬好玩的漸層主題）。</summary>
-    Rainbow
+    Rainbow,
+    /// <summary>聖誕雪境：聖誕紅＋白雪底色，搭配零星雪花飄落動畫（Controls/SnowfallOverlay.cs）。</summary>
+    Christmas
 }
 
 /// <summary>
@@ -51,6 +53,7 @@ public static class ThemeManager
         AppTheme.Light => "LightPalette.axaml",
         AppTheme.Tiffany => "TiffanyPalette.axaml",
         AppTheme.Rainbow => "RainbowPalette.axaml",
+        AppTheme.Christmas => "ChristmasPalette.axaml",
         _ => "GitHubDarkPalette.axaml"
     };
 
@@ -100,13 +103,14 @@ public static class ThemeManager
         AppTheme.Light => LanguageManager.GetText("ThemeLight", "光線模式"),
         AppTheme.Tiffany => LanguageManager.GetText("ThemeTiffany", "蒂芬妮藍"),
         AppTheme.Rainbow => LanguageManager.GetText("ThemeRainbow", "彩虹幻境"),
+        AppTheme.Christmas => LanguageManager.GetText("ThemeChristmas", "聖誕雪境"),
         _ => LanguageManager.GetText("ThemeDark", "GitHub 暗黑")
     };
 
     /// <summary>下拉選單顯示順序。</summary>
     public static List<(AppTheme Theme, string Name)> GetAllThemes()
     {
-        return new[] { AppTheme.Dark, AppTheme.Light, AppTheme.Tiffany, AppTheme.Rainbow }
+        return new[] { AppTheme.Dark, AppTheme.Light, AppTheme.Tiffany, AppTheme.Rainbow, AppTheme.Christmas }
             .Select(t => (t, GetThemeName(t)))
             .ToList();
     }
