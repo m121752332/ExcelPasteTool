@@ -19,7 +19,7 @@ public class SingleInstanceServiceTests
     }
 
     [Fact]
-    public void SecondInstance_DoesNotOwnLock_AndWakesFirst()
+    public async Task SecondInstance_DoesNotOwnLock_AndWakesFirst()
     {
         var key = NewKey();
         using var first = new SingleInstanceService(key, waitForPrevious: false);
@@ -31,24 +31,30 @@ public class SingleInstanceServiceTests
         using var second = new SingleInstanceService(key, waitForPrevious: false);
         Assert.False(second.IsFirstInstance);
         Assert.True(second.SignalExisting());
-        Assert.True(activated.Task.Wait(TimeSpan.FromSeconds(5)), "第一份沒有收到喚醒通知");
+        var completed = await Task.WhenAny(activated.Task, Task.Delay(TimeSpan.FromSeconds(5)));
+        Assert.True(completed == activated.Task, "第一份沒有收到喚醒通知");
     }
 
     [Fact]
-    public void FirstInstance_CanBeWokenRepeatedly()
+    public async Task FirstInstance_CanBeWokenRepeatedly()
     {
+        // 連續快速喚醒：Linux / macOS 上下一個用戶端可能在第一份還在處理上一則通知時就連進來並寫完，
+        // 這些通知都不能遺失（以前在 CI 的 Linux 上第二則會掉）
+        const int wakes = 3;
         var key = NewKey();
         using var first = new SingleInstanceService(key, waitForPrevious: false);
         var count = 0;
-        var twice = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        first.StartListening(() => { if (Interlocked.Increment(ref count) == 2) twice.TrySetResult(); });
+        var all = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        first.StartListening(() => { if (Interlocked.Increment(ref count) == wakes) all.TrySetResult(); });
 
-        for (var i = 0; i < 2; i++)
+        for (var i = 0; i < wakes; i++)
         {
             using var other = new SingleInstanceService(key, waitForPrevious: false);
             Assert.True(other.SignalExisting());
         }
-        Assert.True(twice.Task.Wait(TimeSpan.FromSeconds(5)), $"應收到 2 次通知，實際 {count} 次");
+
+        var completed = await Task.WhenAny(all.Task, Task.Delay(TimeSpan.FromSeconds(5)));
+        Assert.True(completed == all.Task, $"應收到 {wakes} 次通知，實際 {Volatile.Read(ref count)} 次");
     }
 
     [Fact]
