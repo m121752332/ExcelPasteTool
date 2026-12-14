@@ -36,6 +36,7 @@ public class SettingsPageTests
     [InlineData(AppTheme.Light)]
     [InlineData(AppTheme.Tiffany)]
     [InlineData(AppTheme.Rainbow)]
+    [InlineData(AppTheme.Christmas)]
     public void SettingsHome_EachTheme_MatchesBaseline(AppTheme theme)
     {
         using var host = OpenSettings(theme);

@@ -13,6 +13,7 @@ public class ThemeVisualTests
     [InlineData(AppTheme.Light)]
     [InlineData(AppTheme.Tiffany)]
     [InlineData(AppTheme.Rainbow)]
+    [InlineData(AppTheme.Christmas)]
     public void ToolsPage_EachTheme_MatchesBaseline(AppTheme theme)
     {
         using var host = MainWindowHost.Open(theme);

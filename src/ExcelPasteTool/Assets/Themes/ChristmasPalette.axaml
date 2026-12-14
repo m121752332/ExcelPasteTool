@@ -1,0 +1,64 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- 紅白聖誕配色：聖誕紅（#B3122E）當主色，白雪當底，點綴冬青綠與冰藍雪花 -->
+  <!-- 只放顏色 Token，版面樣式統一寫在 Assets/Styles/AppStyles.axaml；雪花飄落動畫見 Controls/SnowfallOverlay.cs -->
+  <!-- 視窗底色：雪地，上方近白、往下帶冰藍，讓白色面板浮起來、冰藍雪花也看得到 -->
+  <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#F4F7FB"/>
+    <GradientStop Offset="1" Color="#DCE6F1"/>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="PanelBorderBrush" Color="#EBCDD1"/>
+  <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFCFC"/>
+  <SolidColorBrush x:Key="InputBorderBrush" Color="#E3BFC4"/>
+  <SolidColorBrush x:Key="InputFocusBorderBrush" Color="#C8102E"/>
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="#2B1518"/>
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6E4B50"/>
+  <SolidColorBrush x:Key="TextOnAccentBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#B3122E"/>
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="#9A0F27"/>
+  <SolidColorBrush x:Key="AccentPressedBrush" Color="#7E0C20"/>
+  <SolidColorBrush x:Key="AccentTextBrush" Color="#A8102A"/>
+  <!-- SQL 輸出用冬青綠，和紅色主色區隔 -->
+  <SolidColorBrush x:Key="SqlOutputBrush" Color="#1E6B3C"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#C62828"/>
+  <SolidColorBrush x:Key="DangerHoverBrush" Color="#A11F1F"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#1E7A46"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#B7791F"/>
+  <!-- Toast 通知卡片 -->
+  <SolidColorBrush x:Key="ToastBackgroundBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="ToastBorderBrush" Color="#E3BFC4"/>
+  <SolidColorBrush x:Key="ControlBackgroundBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="ControlHoverBrush" Color="#FCEDEF"/>
+  <SolidColorBrush x:Key="ControlBorderBrush" Color="#E3BFC4"/>
+  <SolidColorBrush x:Key="TableHeaderBackgroundBrush" Color="#FBE7EA"/>
+  <SolidColorBrush x:Key="TableOddRowBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="TableEvenRowBrush" Color="#FDF6F7"/>
+  <SolidColorBrush x:Key="TableRowHoverBrush" Color="#F8DCE0"/>
+  <SolidColorBrush x:Key="TableGridLineBrush" Color="#F0D6DA"/>
+  <!-- 側邊欄：聖誕紅，白字 -->
+  <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#B3122E"/>
+  <SolidColorBrush x:Key="SidebarSelectedBrush" Color="#8C0D23"/>
+  <SolidColorBrush x:Key="SidebarHoverBrush" Color="#9F1029"/>
+  <SolidColorBrush x:Key="SidebarTextBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="SidebarIndicatorBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="SidebarIconBrush" Color="#FFF4F5"/>
+  <SolidColorBrush x:Key="SelectionBrush" Color="#C8102E"/>
+  <SolidColorBrush x:Key="SelectionTextBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="SplitterBrush" Color="#EBCDD1"/>
+  <SolidColorBrush x:Key="CopyButtonBackgroundBrush" Color="#FBE7EA"/>
+  <SolidColorBrush x:Key="CopyButtonHoverBrush" Color="#F6D2D8"/>
+  <SolidColorBrush x:Key="CopyButtonForegroundBrush" Color="#A8102A"/>
+  <SolidColorBrush x:Key="EmptyStateBrush" Color="#A3878B"/>
+  <SolidColorBrush x:Key="PasteIconBrush" Color="#FFFFFF"/>
+  <!-- 下拉選單彈出清單 -->
+  <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#E3BFC4"/>
+  <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#FCEDEF"/>
+  <!-- 覆寫 Fluent 內建控制項（Slider、ComboBox 焦點等）的強調色 -->
+  <Color x:Key="SystemAccentColor">#C8102E</Color>
+  <Color x:Key="SystemAccentColorDark1">#C8102E</Color>
+  <Color x:Key="SystemAccentColorDark2">#C8102E</Color>
+  <Color x:Key="SystemAccentColorLight1">#C8102E</Color>
+  <Color x:Key="SystemAccentColorLight2">#C8102E</Color>
+</ResourceDictionary>
