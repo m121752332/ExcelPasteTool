@@ -10,7 +10,7 @@
 |---|---|
 | Runtime | .NET 11（`global.json`） |
 | UI Framework | Avalonia 12.1.x（Avalonia.Headless.XUnit 建立在 xUnit v3 上） |
-| 測試框架 | xUnit 2.9 |
+| 測試框架 | xUnit v3 |
 | 無畫面測試 | `Avalonia.Headless.XUnit`（`[AvaloniaFact]` / `[AvaloniaTheory]`） |
 | 畫面擷取 | `Avalonia.Skia` 真實繪製 + `CaptureRenderedFrame()` |
 | 視覺回歸 | `SkiaSharp`（Avalonia.Skia 帶入）逐像素比對 |
